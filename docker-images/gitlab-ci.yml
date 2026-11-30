@@ -217,104 +217,104 @@ stages:
     ISLATEST: "False"
     PLATFORMS: "linux/amd64"
 
-9.0.2-ubuntu2404:
+9.0.3-ubuntu2404:
   extends: .docker
   stage: ubuntu
   variables:
     MAJOR_VERSION: 9
     VERSION: "9.0"
-    LONG_VERSION: "9.0.2"
+    LONG_VERSION: "9.0.3"
     VARIANT: ubuntu2404
     PARENT: "ubuntu"
     ISPARENT: "True"
     ISLATEST: "False"
     PLATFORMS: "linux/amd64,linux/arm64"
 
-9.0.2-ubuntu2404-edge:
+9.0.3-ubuntu2404-edge:
   extends: .docker
   stage: ubuntu-edge
   variables:
     MAJOR_VERSION: 9
     VERSION: "9.0"
-    LONG_VERSION: "9.0.2"
+    LONG_VERSION: "9.0.3"
     VARIANT: ubuntu2404-edge
     PARENT: "ubuntu-edge"
     ISPARENT: "True"
     ISLATEST: "False"
     PLATFORMS: "linux/amd64,linux/arm64"
 
-9.0.2-alpine320:
+9.0.3-alpine320:
   extends: .docker
   stage: alpine
   variables:
     MAJOR_VERSION: 9
     VERSION: "9.0"
-    LONG_VERSION: "9.0.2"
+    LONG_VERSION: "9.0.3"
     VARIANT: alpine320
     PARENT: "alpine"
     ISPARENT: "True"
     ISLATEST: "False"
     PLATFORMS: "linux/amd64,linux/arm64"
 
-9.0.2-scratch320:
+9.0.3-scratch320:
   extends: .docker
   stage: scratch
   variables:
     MAJOR_VERSION: 9
     VERSION: "9.0"
-    LONG_VERSION: "9.0.2"
+    LONG_VERSION: "9.0.3"
     VARIANT: scratch320
     PARENT: "scratch"
     ISPARENT: "True"
     ISLATEST: "False"
     PLATFORMS: "linux/amd64,linux/arm64"
 
-9.0.2-vaapi2404:
+9.0.3-vaapi2404:
   extends: .docker
   stage: vaapi
   variables:
     MAJOR_VERSION: 9
     VERSION: "9.0"
-    LONG_VERSION: "9.0.2"
+    LONG_VERSION: "9.0.3"
     VARIANT: vaapi2404
     PARENT: "vaapi"
     ISPARENT: "True"
     ISLATEST: "False"
     PLATFORMS: "linux/amd64"
 
-9.0.2-amf2404:
+9.0.3-amf2404:
   extends: .docker
   stage: amf
   variables:
     MAJOR_VERSION: 9
     VERSION: "9.0"
-    LONG_VERSION: "9.0.2"
+    LONG_VERSION: "9.0.3"
     VARIANT: amf2404
     PARENT: "amf"
     ISPARENT: "True"
     ISLATEST: "False"
     PLATFORMS: "linux/amd64"
 
-9.0.2-nvidia2404:
+9.0.3-nvidia2404:
   extends: .docker
   stage: nvidia
   variables:
     MAJOR_VERSION: 9
     VERSION: "9.0"
-    LONG_VERSION: "9.0.2"
+    LONG_VERSION: "9.0.3"
     VARIANT: nvidia2404
     PARENT: "nvidia"
     ISPARENT: "True"
     ISLATEST: "False"
     PLATFORMS: "linux/amd64"
 
-9.0.2-qsv2404:
+9.0.3-qsv2404:
   extends: .docker
   stage: qsv
   variables:
     MAJOR_VERSION: 9
     VERSION: "9.0"
-    LONG_VERSION: "9.0.2"
+    LONG_VERSION: "9.0.3"
     VARIANT: qsv2404
     PARENT: "qsv"
     ISPARENT: "True"
