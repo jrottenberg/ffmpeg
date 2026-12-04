@@ -33,7 +33,7 @@ paste into the README.md file of the repository.
 """
 
 # Library versions Source of truth
-AOM = {"version": "3.10.0", "release_date": "2024-08-01"}
+AOM = {"version": "3.15.3", "release_date": "2026-10-20"}
 FDKAAC = {"version": "2.0.3", "release_date": "2023-12-21"}
 FFMPEG_80 = {"version": "8.0", "release_date": "2025-08-22"}
 FFMPEG_81 = {"version": "8.1", "release_date": "2025-11-28"}
