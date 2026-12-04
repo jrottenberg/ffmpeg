@@ -227,8 +227,10 @@ build_nvidia-codec-headers() {
 }
 
 build_libsvtav1() {
+    # The bundled cpuinfo declares a policy version no longer supported by CMake 4.
     cd Build && \
-    cmake -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX="${PREFIX}" -DCMAKE_BUILD_TYPE=Release -DBUILD_DEC=OFF -DBUILD_SHARED_LIBS=OFF .. \
+    CMAKE_POLICY_VERSION_MINIMUM=3.5 \
+        cmake -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX="${PREFIX}" -DCMAKE_BUILD_TYPE=Release -DBUILD_DEC=OFF -DBUILD_SHARED_LIBS=OFF .. && \
     make && \
     make install
 }
