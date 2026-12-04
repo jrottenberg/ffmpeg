@@ -33,12 +33,12 @@ paste into the README.md file of the repository.
 """
 
 # Library versions Source of truth
-AOM = {"version": "3.10.0", "release_date": "2024-08-01"}
+AOM = {"version": "3.15.3", "release_date": "2026-10-20"}
 FDKAAC = {"version": "2.0.3", "release_date": "2023-12-21"}
 FFMPEG_80 = {"version": "8.0", "release_date": "2025-08-22"}
 FFMPEG_81 = {"version": "8.1", "release_date": "2025-11-28"}
 FFMPEG_90 = {"version": "9.0", "release_date": "2026-08-04"}
-FONTCONFIG = {"version": "2.15.0", "release_date": "2023-12-22"}
+FONTCONFIG = {"version": "2.18.4", "release_date": "2026-11-18"}
 FREETYPE = {"version": "2.13.3", "release_date": "2024-08-12"}
 KVAAZAAR = {"version": "2.3.1", "release_date": "2024-04-10"}
 LAME = {"version": "3.100", "release_date": "2017-10-13"}
@@ -48,7 +48,7 @@ LIBBLURAY = {"version": "1.3.4", "release_date": "2022-11-26"}
 LIBFRIDIBI = {"version": "1.0.16", "release_date": "2024-10-1"}
 LIBPNG = {"version": "1.6.44", "release_date": "2024-09-12"}
 LIBSRT = {"version": "1.5.3", "release_date": "2023-09-07"}
-LIBVIDSTAB = {"version": "1.1.1", "release_date": "2022-05-30"}
+LIBVIDSTAB = {"version": "1.1.2", "release_date": "2026-07-29"}
 LIBVMAF = {"version": "3.0.0", "release_date": "2023-12-07"}
 LIBXML2 = {"version": "2.13.4", "release_date": "2024-09-01"}
 LIBZMQ = {"version": "4.3.5", "release_date": "2023-10-9"}
@@ -373,9 +373,9 @@ LIBRARIES = OrderedDict(
                 "license_name": "",
                 "license_link": "",
                 "build_info": {
-                    "download_link": f"https://gitlab.freedesktop.org/fontconfig/fontconfig/-/archive/{FONTCONFIG['version']}/fontconfig-{FONTCONFIG['version']}.tar.gz",
+                    "download_link": f"https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/{FONTCONFIG['version']}/fontconfig-{FONTCONFIG['version']}.tar.xz",
                     "build_dir": "/tmp/fontconfig",
-                    "tarball_name": f"fontconfig-{FONTCONFIG['version']}.tar.gz",
+                    "tarball_name": f"fontconfig-{FONTCONFIG['version']}.tar.xz",
                 },
             },
         ),
@@ -797,7 +797,7 @@ def generate_library_table(filename):
             "The following libraries are used by FFMPEG. The version number and release date are provided along with the license information.\n"
         )
         f.write(
-            "These version numbers are for the lib source builds, which are 'ubuntu2404-edge' and 'scratch320'.\n"
+            "These version numbers are for the lib source builds, which are 'ubuntu2404-edge' and 'scratch325'.\n"
         )
         f.write(
             "These libs are included in the package images as well, but the version numbers might vary slightly.\n\n"

@@ -84,8 +84,8 @@ VARIANTS = [
         "parent": "ubuntu-edge",
         "platforms": DEFAULT_PLATFORMS,
     },
-    {"name": "alpine320", "parent": "alpine", "platforms": DEFAULT_PLATFORMS},
-    {"name": "scratch320", "parent": "scratch", "platforms": DEFAULT_PLATFORMS},
+    {"name": "alpine325", "parent": "alpine", "platforms": DEFAULT_PLATFORMS},
+    {"name": "scratch325", "parent": "scratch", "platforms": DEFAULT_PLATFORMS},
     # Video Acceleration API (VAAPI) https://trac.ffmpeg.org/wiki/HWAccelIntro#VAAPI
     # i965-va-driver is x86_64 only
     {"name": "vaapi2404", "parent": "vaapi", "platforms": X86_ONLY_PLATFORMS},
@@ -125,7 +125,7 @@ SKIP_VARIANTS = {
     "5.1": [v["name"] for v in VARIANTS],
     "6.1": [
         "nvidia2404",
-        "scratch320",
+        "scratch325",
     ],  # failing from long build times ( over an hour )
     "7.0": [],
     "7.1": [],

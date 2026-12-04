@@ -85,15 +85,15 @@ $ ./update.py; docker build --platform linux/amd64 -t ffmpeg-9.0-qsv2404-desktop
 $ docker run -it --rm --entrypoint='bash' --platform="linux/amd64" ffmpeg-9.0-qsv2404-desktop-build:latest
 ```
 
-- alpine320
+- alpine325
 ```sh
-$ ./update.py; docker build --platform linux/amd64 -t ffmpeg-7.1-alpine320-desktop-build docker-images/7.1/alpine320
-$ docker run -it --rm --entrypoint='sh' --platform="linux/amd64" ffmpeg-7.1-alpine320-desktop-build:latest
+$ ./update.py; docker build --platform linux/amd64 -t ffmpeg-9.0-alpine325-desktop-build docker-images/9.0/alpine325
+$ docker run -it --rm --entrypoint='sh' --platform="linux/amd64" ffmpeg-9.0-alpine325-desktop-build:latest
 ```
 
 ```sh
-$ ./update.py; docker build --platform linux/amd64 -t ffmpeg-7.1-scratch320-desktop-build docker-images/7.1/scratch320
-$ docker run -it --rm --entrypoint='sh' --platform="linux/amd64" ffmpeg-7.1-scratch320-desktop-build:latest
+$ ./update.py; docker build --platform linux/amd64 -t ffmpeg-9.0-scratch325-desktop-build docker-images/9.0/scratch325
+$ docker run -it --rm --entrypoint='sh' --platform="linux/amd64" ffmpeg-9.0-scratch325-desktop-build:latest
 ```
 
 </details>

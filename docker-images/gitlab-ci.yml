@@ -9,208 +9,208 @@ stages:
   - ubuntu-edge
   - vaapi
 
-8.0.3-ubuntu2404:
+8.0.4-ubuntu2404:
   extends: .docker
   stage: ubuntu
   variables:
     MAJOR_VERSION: 8
     VERSION: "8.0"
-    LONG_VERSION: "8.0.3"
+    LONG_VERSION: "8.0.4"
     VARIANT: ubuntu2404
     PARENT: "ubuntu"
     ISPARENT: "True"
     ISLATEST: "False"
     PLATFORMS: "linux/amd64,linux/arm64"
 
-8.0.3-ubuntu2404-edge:
+8.0.4-ubuntu2404-edge:
   extends: .docker
   stage: ubuntu-edge
   variables:
     MAJOR_VERSION: 8
     VERSION: "8.0"
-    LONG_VERSION: "8.0.3"
+    LONG_VERSION: "8.0.4"
     VARIANT: ubuntu2404-edge
     PARENT: "ubuntu-edge"
     ISPARENT: "True"
     ISLATEST: "False"
     PLATFORMS: "linux/amd64,linux/arm64"
 
-8.0.3-alpine320:
+8.0.4-alpine325:
   extends: .docker
   stage: alpine
   variables:
     MAJOR_VERSION: 8
     VERSION: "8.0"
-    LONG_VERSION: "8.0.3"
-    VARIANT: alpine320
+    LONG_VERSION: "8.0.4"
+    VARIANT: alpine325
     PARENT: "alpine"
     ISPARENT: "True"
     ISLATEST: "False"
     PLATFORMS: "linux/amd64,linux/arm64"
 
-8.0.3-scratch320:
+8.0.4-scratch325:
   extends: .docker
   stage: scratch
   variables:
     MAJOR_VERSION: 8
     VERSION: "8.0"
-    LONG_VERSION: "8.0.3"
-    VARIANT: scratch320
+    LONG_VERSION: "8.0.4"
+    VARIANT: scratch325
     PARENT: "scratch"
     ISPARENT: "True"
     ISLATEST: "False"
     PLATFORMS: "linux/amd64,linux/arm64"
 
-8.0.3-vaapi2404:
+8.0.4-vaapi2404:
   extends: .docker
   stage: vaapi
   variables:
     MAJOR_VERSION: 8
     VERSION: "8.0"
-    LONG_VERSION: "8.0.3"
+    LONG_VERSION: "8.0.4"
     VARIANT: vaapi2404
     PARENT: "vaapi"
     ISPARENT: "True"
     ISLATEST: "False"
     PLATFORMS: "linux/amd64"
 
-8.0.3-amf2404:
+8.0.4-amf2404:
   extends: .docker
   stage: amf
   variables:
     MAJOR_VERSION: 8
     VERSION: "8.0"
-    LONG_VERSION: "8.0.3"
+    LONG_VERSION: "8.0.4"
     VARIANT: amf2404
     PARENT: "amf"
     ISPARENT: "True"
     ISLATEST: "False"
     PLATFORMS: "linux/amd64"
 
-8.0.3-nvidia2404:
+8.0.4-nvidia2404:
   extends: .docker
   stage: nvidia
   variables:
     MAJOR_VERSION: 8
     VERSION: "8.0"
-    LONG_VERSION: "8.0.3"
+    LONG_VERSION: "8.0.4"
     VARIANT: nvidia2404
     PARENT: "nvidia"
     ISPARENT: "True"
     ISLATEST: "False"
     PLATFORMS: "linux/amd64"
 
-8.0.3-qsv2404:
+8.0.4-qsv2404:
   extends: .docker
   stage: qsv
   variables:
     MAJOR_VERSION: 8
     VERSION: "8.0"
-    LONG_VERSION: "8.0.3"
+    LONG_VERSION: "8.0.4"
     VARIANT: qsv2404
     PARENT: "qsv"
     ISPARENT: "True"
     ISLATEST: "False"
     PLATFORMS: "linux/amd64"
 
-8.1.3-ubuntu2404:
+8.1.4-ubuntu2404:
   extends: .docker
   stage: ubuntu
   variables:
     MAJOR_VERSION: 8
     VERSION: "8.1"
-    LONG_VERSION: "8.1.3"
+    LONG_VERSION: "8.1.4"
     VARIANT: ubuntu2404
     PARENT: "ubuntu"
     ISPARENT: "True"
     ISLATEST: "False"
     PLATFORMS: "linux/amd64,linux/arm64"
 
-8.1.3-ubuntu2404-edge:
+8.1.4-ubuntu2404-edge:
   extends: .docker
   stage: ubuntu-edge
   variables:
     MAJOR_VERSION: 8
     VERSION: "8.1"
-    LONG_VERSION: "8.1.3"
+    LONG_VERSION: "8.1.4"
     VARIANT: ubuntu2404-edge
     PARENT: "ubuntu-edge"
     ISPARENT: "True"
     ISLATEST: "False"
     PLATFORMS: "linux/amd64,linux/arm64"
 
-8.1.3-alpine320:
+8.1.4-alpine325:
   extends: .docker
   stage: alpine
   variables:
     MAJOR_VERSION: 8
     VERSION: "8.1"
-    LONG_VERSION: "8.1.3"
-    VARIANT: alpine320
+    LONG_VERSION: "8.1.4"
+    VARIANT: alpine325
     PARENT: "alpine"
     ISPARENT: "True"
     ISLATEST: "False"
     PLATFORMS: "linux/amd64,linux/arm64"
 
-8.1.3-scratch320:
+8.1.4-scratch325:
   extends: .docker
   stage: scratch
   variables:
     MAJOR_VERSION: 8
     VERSION: "8.1"
-    LONG_VERSION: "8.1.3"
-    VARIANT: scratch320
+    LONG_VERSION: "8.1.4"
+    VARIANT: scratch325
     PARENT: "scratch"
     ISPARENT: "True"
     ISLATEST: "False"
     PLATFORMS: "linux/amd64,linux/arm64"
 
-8.1.3-vaapi2404:
+8.1.4-vaapi2404:
   extends: .docker
   stage: vaapi
   variables:
     MAJOR_VERSION: 8
     VERSION: "8.1"
-    LONG_VERSION: "8.1.3"
+    LONG_VERSION: "8.1.4"
     VARIANT: vaapi2404
     PARENT: "vaapi"
     ISPARENT: "True"
     ISLATEST: "False"
     PLATFORMS: "linux/amd64"
 
-8.1.3-amf2404:
+8.1.4-amf2404:
   extends: .docker
   stage: amf
   variables:
     MAJOR_VERSION: 8
     VERSION: "8.1"
-    LONG_VERSION: "8.1.3"
+    LONG_VERSION: "8.1.4"
     VARIANT: amf2404
     PARENT: "amf"
     ISPARENT: "True"
     ISLATEST: "False"
     PLATFORMS: "linux/amd64"
 
-8.1.3-nvidia2404:
+8.1.4-nvidia2404:
   extends: .docker
   stage: nvidia
   variables:
     MAJOR_VERSION: 8
     VERSION: "8.1"
-    LONG_VERSION: "8.1.3"
+    LONG_VERSION: "8.1.4"
     VARIANT: nvidia2404
     PARENT: "nvidia"
     ISPARENT: "True"
     ISLATEST: "False"
     PLATFORMS: "linux/amd64"
 
-8.1.3-qsv2404:
+8.1.4-qsv2404:
   extends: .docker
   stage: qsv
   variables:
     MAJOR_VERSION: 8
     VERSION: "8.1"
-    LONG_VERSION: "8.1.3"
+    LONG_VERSION: "8.1.4"
     VARIANT: qsv2404
     PARENT: "qsv"
     ISPARENT: "True"
@@ -243,27 +243,27 @@ stages:
     ISLATEST: "False"
     PLATFORMS: "linux/amd64,linux/arm64"
 
-9.0.3-alpine320:
+9.0.3-alpine325:
   extends: .docker
   stage: alpine
   variables:
     MAJOR_VERSION: 9
     VERSION: "9.0"
     LONG_VERSION: "9.0.3"
-    VARIANT: alpine320
+    VARIANT: alpine325
     PARENT: "alpine"
     ISPARENT: "True"
     ISLATEST: "False"
     PLATFORMS: "linux/amd64,linux/arm64"
 
-9.0.3-scratch320:
+9.0.3-scratch325:
   extends: .docker
   stage: scratch
   variables:
     MAJOR_VERSION: 9
     VERSION: "9.0"
     LONG_VERSION: "9.0.3"
-    VARIANT: scratch320
+    VARIANT: scratch325
     PARENT: "scratch"
     ISPARENT: "True"
     ISLATEST: "False"
@@ -347,27 +347,27 @@ stages:
     ISLATEST: "False"
     PLATFORMS: "linux/amd64,linux/arm64"
 
-9.1.0-alpine320:
+9.1.0-alpine325:
   extends: .docker
   stage: alpine
   variables:
     MAJOR_VERSION: 9
     VERSION: "9.1"
     LONG_VERSION: "9.1.0"
-    VARIANT: alpine320
+    VARIANT: alpine325
     PARENT: "alpine"
     ISPARENT: "True"
     ISLATEST: "False"
     PLATFORMS: "linux/amd64,linux/arm64"
 
-9.1.0-scratch320:
+9.1.0-scratch325:
   extends: .docker
   stage: scratch
   variables:
     MAJOR_VERSION: 9
     VERSION: "9.1"
     LONG_VERSION: "9.1.0"
-    VARIANT: scratch320
+    VARIANT: scratch325
     PARENT: "scratch"
     ISPARENT: "True"
     ISLATEST: "False"
