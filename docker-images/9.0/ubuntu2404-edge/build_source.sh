@@ -47,13 +47,15 @@ build_libx264() {
 }
 
 build_libx265() {
+    # CMake 4 removed support for these OLD policies.
+    sed -i -E 's/(CMP0025|CMP0054) OLD/\1 NEW/g' source/CMakeLists.txt
     cd build/linux
     sed -i "/-DEXTRA_LIB/ s/$/ -DCMAKE_INSTALL_PREFIX=\${PREFIX}/" multilib.sh
     sed -i "/^cmake/ s/$/ -DENABLE_CLI=OFF/" multilib.sh
     if [ "$is_x86" = false ]; then
         sed -i "/^cmake/ s/$/ -DENABLE_ASSEMBLY=OFF/" multilib.sh
     fi
-    ./multilib.sh
+    CMAKE_POLICY_VERSION_MINIMUM=3.5 ./multilib.sh
     make -C 8bit install
 }
 
@@ -123,7 +125,8 @@ build_libxvid() {
     cd build/generic
     ./configure --help
     echo "Now guess"
-    ./configure --prefix="${PREFIX}" --bindir="${PREFIX}/bin --enable-shared"
+    # Xvid defines bool itself, which conflicts with the C23 keyword.
+    CFLAGS="${CFLAGS:+${CFLAGS} }-std=gnu17" ./configure --prefix="${PREFIX}" --bindir="${PREFIX}/bin --enable-shared"
     make
     make install
 }
@@ -163,6 +166,13 @@ build_fribidi() {
 }
 
 build_fontconfig() {
+    if [ "${FONTCONFIG_USE_AUTOTOOLS:-false}" = true ]; then
+        ./configure --prefix="${PREFIX}" --disable-static --enable-shared --disable-docs --disable-nls && \
+        make && \
+        make install
+        return $?
+    fi
+
     meson setup build --prefix="${PREFIX}" --default-library=shared && \
     ninja -C build && \
     ninja -C build install
@@ -201,7 +211,9 @@ build_aom() {
     if [ "$is_x86" = false ]; then
         nasm_flag="-DENABLE_NASM=off"
     fi
-    cmake -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX="${PREFIX}" -DBUILD_SHARED_LIBS=1 ${nasm_flag} .. && \
+    # aomenc needs the POSIX declarations for fseeko and ftello on musl.
+    CFLAGS="${CFLAGS:+${CFLAGS} }-D_POSIX_C_SOURCE=200809L" \
+        cmake -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX="${PREFIX}" -DBUILD_SHARED_LIBS=1 ${nasm_flag} .. && \
     make && \
     make install
 }
@@ -300,8 +312,8 @@ build_libtheora() {
 }
 
 build_libsrt() {
-    # requires libssl-dev
-    cmake -DCMAKE_INSTALL_PREFIX="${PREFIX}" . && \
+    # SRT 1.5.3 declares a policy version no longer supported by CMake 4.
+    CMAKE_POLICY_VERSION_MINIMUM=3.5 cmake -DCMAKE_INSTALL_PREFIX="${PREFIX}" . && \
     make && \
     make install
 }
