@@ -4,13 +4,26 @@ on:
   push:
     branches: [main]
     paths:
-      - "docker-images/**"
+      - "ffmpeg-versions.json"
+      - "generate_images.py"
+      - "generate-source-of-truth-ffmpeg-versions.py"
+      - "download_tarballs.sh"
+      - "build_source.sh"
+      - "install_ffmpeg.sh"
       - "templates/**"
+      - ".pre-commit-config.yaml"
       - ".github/workflows/build.yml"
   pull_request:
     paths:
-      - "docker-images/**"
+      - "ffmpeg-versions.json"
+      - "generate_images.py"
+      - "generate-source-of-truth-ffmpeg-versions.py"
+      - "download_tarballs.sh"
+      - "build_source.sh"
+      - "install_ffmpeg.sh"
       - "templates/**"
+      - ".pre-commit-config.yaml"
+      - "update.py"
       - ".github/workflows/build.yml"
   workflow_dispatch:
 
@@ -61,78 +74,30 @@ jobs:
         run: |
           set -euo pipefail
 
-          full_build=$(jq -c '.build' docker-images/github-actions-matrix.json)
-          full_manifest=$(jq -c '.manifest' docker-images/github-actions-matrix.json)
-
-          add_context_hashes() {
-            local input="$1"
-            echo "$input" | jq -c '.[]' | while read -r entry; do
-              version="$(echo "$entry" | jq -r '.version')"
-              variant="$(echo "$entry" | jq -r '.variant')"
-              context_hash="$(git rev-parse "HEAD:docker-images/${version}/${variant}")"
-              echo "$entry" | jq -c --arg h "$context_hash" '. + {context_hash: $h}'
-            done | jq -sc '.'
-          }
-
-          emit_all() {
-            echo "Selecting ALL versions"
-            {
-              echo "build=$(add_context_hashes "$full_build")"
-              echo "manifest=$(add_context_hashes "$full_manifest")"
-            } >> "$GITHUB_OUTPUT"
-          }
-
-          # Only build versions whose image files changed. Anything we cannot
-          # reliably diff (manual dispatch, new branch, missing base) falls back
-          # to building everything so we never accidentally skip a needed image.
+          # Shared build inputs affect all versions. For changes to the pins
+          # alone, compare against the base to select the affected releases.
           case "$EVENT_NAME" in
-            pull_request)
-              base="$BASE_SHA"
-              ;;
-            push)
-              base="$BEFORE_SHA"
-              ;;
-            *)
-              emit_all; exit 0
-              ;;
+            pull_request) base="$BASE_SHA" ;;
+            push) base="$BEFORE_SHA" ;;
+            *) base="" ;;
           esac
 
-          if [ -z "${base:-}" ] \
-            || [ "$base" = "0000000000000000000000000000000000000000" ] \
-            || ! git cat-file -e "${base}^{commit}" 2>/dev/null; then
-            emit_all; exit 0
+          args=(--matrix github)
+          previous="$RUNNER_TEMP/previous-ffmpeg-versions.json"
+          if [ -n "$base" ] \
+            && git cat-file -e "${base}^{commit}" 2>/dev/null \
+            && git diff --quiet "$base" "$HEAD_SHA" -- \
+              .github/workflows/build.yml templates/ generate_images.py \
+              build_source.sh download_tarballs.sh install_ffmpeg.sh \
+              generate-source-of-truth-ffmpeg-versions.py \
+            && git show "${base}:ffmpeg-versions.json" > "$previous"; then
+            args+=(--previous-versions "$previous")
           fi
 
-          changed="$(git diff --name-only "$base" "$HEAD_SHA")"
-          echo "Changed files:"; echo "$changed"
-
-          # A change to the workflow itself or a shared template rebuilds
-          # everything, since those affect every generated image.
-          if echo "$changed" | grep -qE '^\.github/workflows/build\.yml$|^templates/'; then
-            emit_all; exit 0
-          fi
-
-          # Otherwise, restrict the matrix to the changed version directories.
-          versions="$(echo "$changed" \
-            | sed -nE 's#^docker-images/([0-9]+\.[0-9]+)/.*#\1#p' \
-            | sort -u)"
-          echo "Changed versions: ${versions:-<none>}"
-
-          if [ -z "$versions" ]; then
-            {
-              echo "build=[]"
-              echo "manifest=[]"
-            } >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          selected="$(printf '%s\n' $versions | jq -R . | jq -sc .)"
-          filter='[.[] | select(.version as $v | $sel | index($v))]'
-          filtered_build="$(echo "$full_build" | jq -c --argjson sel "$selected" "$filter")"
-          filtered_manifest="$(echo "$full_manifest" | jq -c --argjson sel "$selected" "$filter")"
+          matrix="$(python3 generate_images.py "${args[@]}")"
           {
-            echo "build=$(add_context_hashes "$filtered_build")"
-            echo "manifest=$(add_context_hashes "$filtered_manifest")"
+            echo "build=$(jq -c '.build' <<< "$matrix")"
+            echo "manifest=$(jq -c '.manifest' <<< "$matrix")"
           } >> "$GITHUB_OUTPUT"
 
   build:
@@ -176,6 +141,12 @@ jobs:
             echo "cache_hit=false" >> "$GITHUB_OUTPUT"
             echo "No cached staging image, will build: $staging_tag"
           fi
+      - name: Generate build context
+        if: steps.cache-check.outputs.cache_hit != 'true'
+        env:
+          VERSION: ${{ matrix.version }}
+          VARIANT: ${{ matrix.variant }}
+        run: python3 generate_images.py --version "$VERSION" --variant "$VARIANT"
       - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
         if: steps.cache-check.outputs.cache_hit != 'true'
         with:
