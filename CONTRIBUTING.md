@@ -29,84 +29,39 @@ pre-commit install # inside the local checkout
 pre-commit run -a # to force a run, but it will execute on commits
 ```
 
-Manual changes are expected in the `templates/` folder or `./update.py`
+Make build changes in `templates/`, the shared build scripts, or `generate_images.py`.
+CI renders build contexts from those files and `ffmpeg-versions.json`. The generated
+`docker-images/` directory is ignored by Git.
 
-__Don't__ make changes directly into the _generated_ `docker-images/` folder. Updates are variant specific (`templates/Dockerfile-template.*`) or ffmpeg specific (`templates/Dockerfile-env` and `templates/Dockerfile-run`). Either way after a change, run `./update.py` to regenerate all the Dockerfile files.
-
-If you forget and don't have pre-commit configured, the pre-commit step will fail anyway.
-
+To refresh the FFmpeg pins, run `./update.py`, review the diff in
+`ffmpeg-versions.json`, and commit it. The updater queries endoflife.date and
+selects the two newest active major versions; CI and local context generation
+use the committed pins without contacting endoflife.date.
 
 ```sh
-# Generates the Dockerfile for all variants
-./update.py
+# Generate all contexts from the pinned versions
+python3 generate_images.py
 
 pre-commit run -a # recommended
 
-# Test a specific variant
-docker build -t my-build docker-images/VERSION/VARIANT/
-
-# Make sure all variants pass before CI
-find docker-images/ -name Dockerfile | xargs dirname | parallel --no-notice -j 4 --results logs docker build -t {} {}
+# Generate and test a specific build context
+python3 generate_images.py --version 9.0 --variant ubuntu2404
+docker build -t my-build docker-images/9.0/ubuntu2404/
+docker run --rm my-build -version
 ```
 
-<details><summary>Some detailed examples, of building and running</summary>
-
-If you are not running the amd64 platform, you may need to pass in the --platform flag to build with docker desktop
-- 7.1-ubuntu2404
-
-```sh
-$ ./update.py; docker build --platform linux/amd64 -t ffmpeg-7.1-ubuntu2404-desktop-build docker-images/7.1/ubuntu2404
-$ docker run -it --rm --entrypoint='bash' --platform="linux/amd64" ffmpeg-7.1-ubuntu2404-desktop-build:latest
-```
-
-- 7.1-ubuntu2404-edge
-
-```sh
-$ ./update.py; docker build --platform linux/amd64 -t ffmpeg-7.1-ubuntu2404-edge-desktop-build docker-images/7.1/ubuntu2404-edge
-$ docker run -it --rm --entrypoint='bash' --platform="linux/amd64" ffmpeg-7.1-ubuntu2404-edge-desktop-build:latest
-```
-
-- 7.1-nvidia2404
-
-```sh
-$ ./update.py; docker build --platform linux/amd64 -t ffmpeg-7.1-nvidia2404-desktop-build docker-images/7.1/nvidia2404
-$ docker run -it --rm --entrypoint='bash' --platform="linux/amd64" ffmpeg-7.1-nvidia2404-desktop-build:latest
-```
-
-- vaapi2404
-```sh
-$ ./update.py; docker build --platform linux/amd64 -t ffmpeg-7.1-vaapi2404-desktop-build docker-images/7.1/vaapi2404
-$ docker run -it --rm --entrypoint='bash' --platform="linux/amd64" ffmpeg-7.1-vaapi2404-desktop-build:latest
-```
-
-- qsv2404
-```sh
-$ ./update.py; docker build --platform linux/amd64 -t ffmpeg-9.0-qsv2404-desktop-build docker-images/9.0/qsv2404
-$ docker run -it --rm --entrypoint='bash' --platform="linux/amd64" ffmpeg-9.0-qsv2404-desktop-build:latest
-```
-
-- alpine320
-```sh
-$ ./update.py; docker build --platform linux/amd64 -t ffmpeg-7.1-alpine320-desktop-build docker-images/7.1/alpine320
-$ docker run -it --rm --entrypoint='sh' --platform="linux/amd64" ffmpeg-7.1-alpine320-desktop-build:latest
-```
-
-```sh
-$ ./update.py; docker build --platform linux/amd64 -t ffmpeg-7.1-scratch320-desktop-build docker-images/7.1/scratch320
-$ docker run -it --rm --entrypoint='sh' --platform="linux/amd64" ffmpeg-7.1-scratch320-desktop-build:latest
-```
-
-</details>
+For an x86-only variant on an arm64 host, pass `--platform linux/amd64` to
+`docker build` and `docker run`.
 
 <details><summary>More testing notes</summary>
 
 
 ```
 1: simply run the image: which should output the ffmpeg help
-`docker run -it --rm --platform="linux/amd64" ffmpeg-7.1-ubuntu2404-desktop-build:latest`
+`docker run -it --rm my-build`
 
 2: now run the image in bash
-`docker run -it --rm --entrypoint=bash --platform="linux/amd64" ffmpeg-7.1-ubuntu2404-desktop-build:latest`
+`docker run -it --rm --entrypoint=bash my-build`
 
 In the bash shell, run the following commands
    $ ffmpeg
@@ -119,10 +74,10 @@ In the bash shell, run the following commands
    $ ffmpeg -filters
 
 3: Convert an avi file to an mp4 file.
-   `docker run --rm -v $(pwd):$(pwd) -w $(pwd) --platform="linux/amd64" ffmpeg-7.1-ubuntu2404-desktop-build:latest -i drop_video_1.avi outfile/dv_converted.mp4`
+   `docker run --rm -v "$PWD:$PWD" -w "$PWD" my-build -i drop_video_1.avi outfile/dv_converted.mp4`
 
 4: Convert a asf file to an mp4
-   `docker run --rm -v $(pwd):$(pwd) -w $(pwd) --platform="linux/amd64" ffmpeg-7.1-ubuntu2404-desktop-build:latest -i MU_2_Discharge_Bottle___Inlet_to_Discharge.asf outfile/mpu2_discharge_bottle_converted.mp4`
+   `docker run --rm -v "$PWD:$PWD" -w "$PWD" my-build -i MU_2_Discharge_Bottle___Inlet_to_Discharge.asf outfile/mpu2_discharge_bottle_converted.mp4`
 
 5: using a drawtext filter
    `docker run --rm -v $(pwd):$(pwd) -w $(pwd) --platform="linux/amd64" jrottenberg/ffmpeg:7.1-ubuntu2404 -i sample-5s_1.mp4 -vf "drawtext=text='Stack Overflow':fontcolor=white:fontsize=24:box=1:boxcolor=black@0.5:boxborderw=5:x=(w-text_w)/2:y=(h-text_h)/2" outfile/sample-5s_1_with_text.mp4`
