@@ -797,7 +797,7 @@ def generate_library_table(filename):
             "The following libraries are used by FFMPEG. The version number and release date are provided along with the license information.\n"
         )
         f.write(
-            "These version numbers are for the lib source builds, which are 'ubuntu2404-edge' and 'scratch325'.\n"
+            "These version numbers are for the lib source builds, which are 'ubuntu2404-edge' and 'scratch'.\n"
         )
         f.write(
             "These libs are included in the package images as well, but the version numbers might vary slightly.\n\n"

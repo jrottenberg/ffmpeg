@@ -282,9 +282,13 @@ jobs:
           DOCKER_TAGS="${{ env.DOCKER }}:${VERSION}-${VARIANT} ${{ env.DOCKER }}:${LONG_VERSION}-${VARIANT}"
           GHCR_TAGS="${{ env.GHCR }}:${VERSION}-${VARIANT} ${{ env.GHCR }}:${LONG_VERSION}-${VARIANT}"
 
-          if [ "${ISPARENT}" == "True" ] && [ "${VARIANT}" != "${PARENT}" ]; then
-            DOCKER_TAGS="${DOCKER_TAGS} ${{ env.DOCKER }}:${VERSION}-${PARENT} ${{ env.DOCKER }}:${MAJOR_VERSION}-${PARENT}"
-            GHCR_TAGS="${GHCR_TAGS} ${{ env.GHCR }}:${VERSION}-${PARENT} ${{ env.GHCR }}:${MAJOR_VERSION}-${PARENT}"
+          if [ "${ISPARENT}" == "True" ]; then
+            if [ "${VARIANT}" != "${PARENT}" ]; then
+              DOCKER_TAGS="${DOCKER_TAGS} ${{ env.DOCKER }}:${VERSION}-${PARENT}"
+              GHCR_TAGS="${GHCR_TAGS} ${{ env.GHCR }}:${VERSION}-${PARENT}"
+            fi
+            DOCKER_TAGS="${DOCKER_TAGS} ${{ env.DOCKER }}:${MAJOR_VERSION}-${PARENT}"
+            GHCR_TAGS="${GHCR_TAGS} ${{ env.GHCR }}:${MAJOR_VERSION}-${PARENT}"
           fi
 
           if [ "${ISLATEST}" == "True" ]; then

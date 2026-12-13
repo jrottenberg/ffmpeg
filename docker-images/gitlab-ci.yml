@@ -35,27 +35,27 @@ stages:
     ISLATEST: "False"
     PLATFORMS: "linux/amd64,linux/arm64"
 
-8.0.4-alpine325:
+8.0.4-alpine:
   extends: .docker
   stage: alpine
   variables:
     MAJOR_VERSION: 8
     VERSION: "8.0"
     LONG_VERSION: "8.0.4"
-    VARIANT: alpine325
+    VARIANT: alpine
     PARENT: "alpine"
     ISPARENT: "True"
     ISLATEST: "False"
     PLATFORMS: "linux/amd64,linux/arm64"
 
-8.0.4-scratch325:
+8.0.4-scratch:
   extends: .docker
   stage: scratch
   variables:
     MAJOR_VERSION: 8
     VERSION: "8.0"
     LONG_VERSION: "8.0.4"
-    VARIANT: scratch325
+    VARIANT: scratch
     PARENT: "scratch"
     ISPARENT: "True"
     ISLATEST: "False"
@@ -139,27 +139,27 @@ stages:
     ISLATEST: "False"
     PLATFORMS: "linux/amd64,linux/arm64"
 
-8.1.4-alpine325:
+8.1.4-alpine:
   extends: .docker
   stage: alpine
   variables:
     MAJOR_VERSION: 8
     VERSION: "8.1"
     LONG_VERSION: "8.1.4"
-    VARIANT: alpine325
+    VARIANT: alpine
     PARENT: "alpine"
     ISPARENT: "True"
     ISLATEST: "False"
     PLATFORMS: "linux/amd64,linux/arm64"
 
-8.1.4-scratch325:
+8.1.4-scratch:
   extends: .docker
   stage: scratch
   variables:
     MAJOR_VERSION: 8
     VERSION: "8.1"
     LONG_VERSION: "8.1.4"
-    VARIANT: scratch325
+    VARIANT: scratch
     PARENT: "scratch"
     ISPARENT: "True"
     ISLATEST: "False"
@@ -243,27 +243,27 @@ stages:
     ISLATEST: "False"
     PLATFORMS: "linux/amd64,linux/arm64"
 
-9.0.3-alpine325:
+9.0.3-alpine:
   extends: .docker
   stage: alpine
   variables:
     MAJOR_VERSION: 9
     VERSION: "9.0"
     LONG_VERSION: "9.0.3"
-    VARIANT: alpine325
+    VARIANT: alpine
     PARENT: "alpine"
     ISPARENT: "True"
     ISLATEST: "False"
     PLATFORMS: "linux/amd64,linux/arm64"
 
-9.0.3-scratch325:
+9.0.3-scratch:
   extends: .docker
   stage: scratch
   variables:
     MAJOR_VERSION: 9
     VERSION: "9.0"
     LONG_VERSION: "9.0.3"
-    VARIANT: scratch325
+    VARIANT: scratch
     PARENT: "scratch"
     ISPARENT: "True"
     ISLATEST: "False"
@@ -347,27 +347,27 @@ stages:
     ISLATEST: "False"
     PLATFORMS: "linux/amd64,linux/arm64"
 
-9.1.0-alpine325:
+9.1.0-alpine:
   extends: .docker
   stage: alpine
   variables:
     MAJOR_VERSION: 9
     VERSION: "9.1"
     LONG_VERSION: "9.1.0"
-    VARIANT: alpine325
+    VARIANT: alpine
     PARENT: "alpine"
     ISPARENT: "True"
     ISLATEST: "False"
     PLATFORMS: "linux/amd64,linux/arm64"
 
-9.1.0-scratch325:
+9.1.0-scratch:
   extends: .docker
   stage: scratch
   variables:
     MAJOR_VERSION: 9
     VERSION: "9.1"
     LONG_VERSION: "9.1.0"
-    VARIANT: scratch325
+    VARIANT: scratch
     PARENT: "scratch"
     ISPARENT: "True"
     ISLATEST: "False"

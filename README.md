@@ -30,8 +30,8 @@ Below is a table that provides examples for the nomenclature:
 | ffmpeg-9.0-amf2404       | 24.04  | 9.x        | amd64        | [ubuntu](https://releases.ubuntu.com/)      | like: `ubuntu2404` but enables: [AMD Advanced Media Framework (AMF)](https://github.com/GPUOpen-LibrariesAndSDKs/AMF/wiki/Build-FFmpeg-with-AMF-Support) in ffmpeg                                                                   |
 | ffmpeg-9.0-nvidia2404      | 24.04  | 9.x        | amd64        | [ubuntu](https://releases.ubuntu.com/)      | Built w/ [NVIDIA's hardware-accelerated encoding and decoding APIs](https://trac.ffmpeg.org/wiki/HWAccelIntro#CUDANVENCNVDEC) enabled                                                         |
 | ffmpeg-9.0-qsv2404         | 24.04  | 9.x        | amd64        | [ubuntu](https://releases.ubuntu.com/)      | like: `ubuntu2404` but enables: [Intel Quick Sync Video ( QSV )](https://trac.ffmpeg.org/wiki/HWAccelIntro#QSV) through oneVPL                                                                |
-| ffmpeg-9.0-alpine325       | 3.25   | 9.x        | amd64, arm64 | [alpine](https://alpinelinux.org/releases/) | vendor libs, but ffmpeg is built from source                                                                                                                                                  |
-| ffmpeg-9.0-scratch325      | 3.25   | 9.x        | amd64, arm64 | [alpine](https://alpinelinux.org/releases/) | vendor libs, and ffmpeg are built from source. Also we make the distro as small as possible by not installing any packages in base and striping symbols of installed libs                     |
+| ffmpeg-9.0-alpine          | 3.25   | 9.x        | amd64, arm64 | [alpine](https://alpinelinux.org/releases/) | vendor libs, but ffmpeg is built from source                                                                                                                                                  |
+| ffmpeg-9.0-scratch         | 3.25   | 9.x        | amd64, arm64 | [alpine](https://alpinelinux.org/releases/) | vendor libs, and ffmpeg are built from source. Also we make the distro as small as possible by not installing any packages in base and striping symbols of installed libs                     |
 
 ffmpeg `<version>` can be one of the following: `8.0`, `8.1`, `9.0` with the above table.
 
@@ -40,8 +40,8 @@ Note: The current versions of ffmpeg supported are anything newer than 3 years o
 
 <details markdown="1"><summary>Here are some additional older builds</summary>
 
-- alpine based images `ffmpeg:<version>-alpine` or `ffmpeg:<version>-alpine325` (old versions with `ffmpeg:<version>-alpine320`, `ffmpeg:<version>-alpine313`, `ffmpeg:<version>-alpine312`)
-  - alpine based scratch images `ffmpeg:<version>-scratch` or `ffmpeg:<version>-scratch325` (old versions with `ffmpeg:<version>-scratch320`, `ffmpeg:<version>-scratch313`, `ffmpeg:<version>-scratch312`)
+- alpine based images `ffmpeg:<version>-alpine` (old versions with `ffmpeg:<version>-alpine320`, `ffmpeg:<version>-alpine313`, `ffmpeg:<version>-alpine312`)
+  - alpine based scratch images `ffmpeg:<version>-scratch` (old versions with `ffmpeg:<version>-scratch320`, `ffmpeg:<version>-scratch313`, `ffmpeg:<version>-scratch312`)
 - ubuntu based images `ffmpeg:<version>-ubuntu` or `ffmpeg:<version>-ubuntu2404` (old versions with `ffmpeg:<version>-ubuntu2004` , `ffmpeg:<version>-ubuntu1804`)
   - ubuntu based nvidia images `ffmpeg:<version>-nvidia` or `ffmpeg:<version>-nvidia2404` (old versions with `ffmpeg:<version>-nvidia2204`, `ffmpeg:<version>-nvidia2004`)
   - ubuntu based vaapi images `ffmpeg:<version>-vaapi2404` (old versions with `ffmpeg:<version>-vaapi2004`, `ffmpeg:<version>-vaapi1804`)
@@ -71,7 +71,7 @@ This image is just like the above `ubuntu2404` container image, except we build 
 **qsv2404**
  Based on `ubuntu2404` with [Intel Quick Sync Video ( QSV )](https://trac.ffmpeg.org/wiki/HWAccelIntro#QSV) enabled through oneVPL ( `--enable-libvpl` ). The image ships the oneVPL dispatcher, the oneVPL GPU implementation ( mfx-gen ) and the Intel media driver ( iHD ), so no extra packages are needed inside the container. Note that oneVPL only supports Intel GPUs from Tiger Lake ( 11th gen ) and newer — on older GPUs ( Skylake, Kaby Lake, ... ) the `*_qsv` codecs fail to initialise, use the `vaapi` variant there instead.
 
-**alpine325**
+**alpine**
 [alpine](https://alpinelinux.org/releases/) uses the os vendor libs, but ffmpeg is built from source.
 
 **scratch**
@@ -286,14 +286,14 @@ for i in ogg amr vorbis theora mp3lame opus vpx xvid fdk x264 x265;do echo $i; f
 ```
 Libs are in `/lib` in alpine.
 ```bash
-docker run -it --entrypoint='sh' jrottenberg/ffmpeg:9.0-alpine325
+docker run -it --entrypoint='sh' jrottenberg/ffmpeg:9.0-alpine
 for i in ogg amr vorbis theora mp3lame opus vpx xvid fdk x264 x265;do echo $i; find /lib/ -name *$i*;done
 ```
 
 
 ## FFMPEG Supported Libraries
 The following libraries are used by FFMPEG. The version number and release date are provided along with the license information.
-These version numbers are for the lib source builds, which are 'ubuntu2404-edge' and 'scratch325'.
+These version numbers are for the lib source builds, which are 'ubuntu2404-edge' and 'scratch'.
 These libs are included in the package images as well, but the version numbers might vary slightly.
 
 | Libraries                                                          | Version                                                                                    | Release Date | Download Source                                                                                                                                    | Checksum | License                                                                                                                                     |
