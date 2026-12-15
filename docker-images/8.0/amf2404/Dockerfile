@@ -9,7 +9,7 @@
 FROM       ubuntu:24.04 AS builder
 
 
-ENV FFMPEG_VERSION=8.0.3
+ENV FFMPEG_VERSION=8.0.4
 
 ENV AMD_AMF_VERSION=v1.5.2
 ENV AMD_AMF_REPO_URL=https://repo.radeon.com/amf/26.10.1
@@ -196,7 +196,7 @@ RUN /tmp/workdir/generate-source-of-truth-ffmpeg-versions.py --library-list kvaz
 RUN /tmp/workdir/download_tarballs.sh
 RUN /tmp/workdir/build_source.sh
 
-RUN /tmp/workdir/generate-source-of-truth-ffmpeg-versions.py --library-list ffmpeg-8.0.3
+RUN /tmp/workdir/generate-source-of-truth-ffmpeg-versions.py --library-list ffmpeg-8.0.4
 RUN /tmp/workdir/download_tarballs.sh
 RUN /tmp/workdir/build_source.sh
 

@@ -123,7 +123,8 @@ RUN /tmp/workdir/build_source.sh
 # additional batch of libraries ( split into docker layers, to allow for caching )
 RUN /tmp/workdir/generate-source-of-truth-ffmpeg-versions.py --library-list fontconfig
 RUN /tmp/workdir/download_tarballs.sh
-RUN /tmp/workdir/build_source.sh
+# Ubuntu 24.04's Meson is too old for Fontconfig 2.18.4.
+RUN FONTCONFIG_USE_AUTOTOOLS=true /tmp/workdir/build_source.sh
 
 # additional batch of libraries ( split into docker layers, to allow for caching )
 RUN /tmp/workdir/generate-source-of-truth-ffmpeg-versions.py --library-list kvazaar
