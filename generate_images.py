@@ -22,8 +22,8 @@ X86_ONLY_PLATFORMS = "linux/amd64"
 VARIANTS = {
     "ubuntu2404": ("ubuntu", DEFAULT_PLATFORMS),
     "ubuntu2404-edge": ("ubuntu-edge", DEFAULT_PLATFORMS),
-    "alpine320": ("alpine", DEFAULT_PLATFORMS),
-    "scratch320": ("scratch", DEFAULT_PLATFORMS),
+    "alpine": ("alpine", DEFAULT_PLATFORMS),
+    "scratch": ("scratch", DEFAULT_PLATFORMS),
     "vaapi2404": ("vaapi", X86_ONLY_PLATFORMS),
     "amf2404": ("amf", X86_ONLY_PLATFORMS),
     "nvidia2404": ("nvidia", X86_ONLY_PLATFORMS),
@@ -32,7 +32,7 @@ VARIANTS = {
 LATEST_VARIANT = "ubuntu2404"
 SKIP_VARIANTS = {
     **dict.fromkeys(("2.8", "3.4", "4.2", "4.3", "4.4", "5.1"), VARIANTS),
-    "6.1": ("nvidia2404", "scratch320"),
+    "6.1": ("nvidia2404", "scratch"),
 }
 
 
