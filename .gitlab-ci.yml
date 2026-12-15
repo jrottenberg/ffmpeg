@@ -1,30 +1,23 @@
+stages:
+  - lint
+  - build
+
 pre-commit:
   image: python:3
   stage: lint
   script:
     - pip install pre-commit packaging
     - pre-commit run --all-files --show-diff-on-failure
+    - python3 generate_images.py --matrix gitlab > gitlab-build.yml
   artifacts:
     expire_in: 1 days
     paths:
-      - docker-images/
+      - gitlab-build.yml
 
-.docker:
-  image: docker:latest
-  variables:
-    GIT_STRATEGY: none
-  services:
-    - docker:19-dind
-  before_script:
-    - export IMAGE="ffmpeg:${VERSION}-${VARIANT:-ubuntu}"
-    - docker run --rm --privileged tonistiigi/binfmt --install all
-    - docker buildx create --name multiarch --driver docker-container --use
-    - docker buildx inspect --bootstrap
-  script:
-    - docker buildx build --platform ${PLATFORMS} -t "${IMAGE}" --build-arg MAKEFLAGS="-j$(($(nproc) + 1))" docker-images/${VERSION}/${VARIANT}
-    - docker images
-  after_script:
-    - docker run --rm ${IMAGE} -buildconf
-
-include:
-  - local: "docker-images/gitlab-ci.yml"
+build:
+  stage: build
+  trigger:
+    include:
+      - artifact: gitlab-build.yml
+        job: pre-commit
+    strategy: depend

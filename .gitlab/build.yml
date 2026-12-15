@@ -1,0 +1,16 @@
+.docker:
+  image: docker:latest
+  services:
+    - docker:19-dind
+  before_script:
+    - apk add --no-cache python3
+    - python3 generate_images.py --version "$VERSION" --variant "$VARIANT"
+    - export IMAGE="ffmpeg:${VERSION}-${VARIANT:-ubuntu}"
+    - docker run --rm --privileged tonistiigi/binfmt --install all
+    - docker buildx create --name multiarch --driver docker-container --use
+    - docker buildx inspect --bootstrap
+  script:
+    - docker buildx build --platform ${PLATFORMS} -t "${IMAGE}" --build-arg MAKEFLAGS="-j$(($(nproc) + 1))" docker-images/${VERSION}/${VARIANT}
+    - docker images
+  after_script:
+    - docker run --rm "ffmpeg:${VERSION}-${VARIANT:-ubuntu}" -buildconf
